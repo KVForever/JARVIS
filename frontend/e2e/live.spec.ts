@@ -1,0 +1,23 @@
+import { expect, test } from '@playwright/test'
+
+test('local Ollama answers and recalls a previous turn', async ({ page }, info) => {
+  test.skip(process.env.JARVIS_LIVE !== '1', 'Requires a running Ollama model')
+  test.setTimeout(390_000)
+  await page.goto('/')
+  await expect(page.getByText('Ollama online')).toBeVisible()
+  const field = page.getByRole('textbox')
+  await field.fill('My project color is cobalt. Reply with just OK.')
+  await field.press('Enter')
+  await expect(page.getByLabel('Copy reply')).toBeVisible({ timeout: 190_000 })
+  await page.getByRole('button', { name: 'Settings' }).click()
+  await page.getByRole('switch', { name: 'Stream replies' }).click()
+  await page.getByRole('button', { name: 'Back to chat' }).click()
+  await field.fill('Which color did I mention? Reply with one word.')
+  await page.getByLabel('Send message').click()
+  await expect(page.getByRole('article').nth(1)).toContainText(/cobalt/i, { timeout: 190_000 })
+  await expect(page.getByLabel('Copy reply')).toHaveCount(2)
+  await page.screenshot({ path: info.outputPath('live.png') })
+  await page.reload()
+  await expect(page.getByRole('heading')).toBeVisible()
+  await expect(page.getByRole('log')).toHaveCount(0)
+})

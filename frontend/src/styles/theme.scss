@@ -1,0 +1,69 @@
+:root {
+  color-scheme: dark;
+  --page: #060a12;
+  --surface: #0d1521;
+  --raised: #101d2e;
+  --text: #f2f7ff;
+  --secondary: #c6d7ec;
+  --muted: #98aac4;
+  --line: #1d2c40;
+  --border: #2a3d54;
+  --shadow: #0003;
+  --on-accent: #07182b;
+  --warning: #ffc477;
+  --success: #52edbb;
+  --off-track: #32445b;
+  --off-knob: #bbcde3;
+  --accent: #61dcff;
+  --accent-end: #54a8ff;
+  --accent-soft: color-mix(in srgb, var(--accent) 12%, var(--surface));
+  --accent-border: color-mix(in srgb, var(--accent) 35%, var(--line));
+  --tint: color-mix(in srgb, var(--accent-end) 9%, transparent);
+  --hover: color-mix(in srgb, var(--accent) 8%, var(--raised));
+  accent-color: var(--accent);
+}
+
+:root[data-theme="light"] {
+  color-scheme: light;
+  --page: #f5f8fc;
+  --surface: #fff;
+  --raised: #f0f4fa;
+  --text: #14243b;
+  --secondary: #324760;
+  --muted: #516783;
+  --line: #d8e1ed;
+  --border: #c3d1e3;
+  --shadow: #1d426914;
+  --on-accent: #fff;
+  --warning: #9c4e0b;
+  --success: #008360;
+  --off-track: #aabacf;
+  --off-knob: #fff;
+}
+
+// Each swatch uses the same palette as its selected state.
+@each $name, $dark, $end, $light, $light-end in (
+  'Cyan' #61dcff #54a8ff #007694 #195eb2,
+  'Blue' #79adff #889aff #235ccb #444abf,
+  'Violet' #bb9bff #e595ff #7141be #9f3594,
+  'Mint' #53dfbb #42d6e8 #00775b #006d80,
+  'Amber' #fbb769 #ff9562 #a45100 #ad3c16
+) {
+  :root[data-accent="#{$name}"], [data-color="#{$name}"] {
+    --accent: #{$dark};
+    --accent-end: #{$end};
+  }
+  :root[data-theme="light"][data-accent="#{$name}"], :root[data-theme="light"] [data-color="#{$name}"] {
+    --accent: #{$light};
+    --accent-end: #{$light-end};
+  }
+}
+
+::selection { color: var(--on-accent); background: var(--accent); }
+
+.jarvis-mark {
+  display: block;
+  aspect-ratio: 906 / 138;
+  background-color: var(--accent);
+  mask: url('/jarvis.svg?v=wordmark') center / contain no-repeat;
+}
